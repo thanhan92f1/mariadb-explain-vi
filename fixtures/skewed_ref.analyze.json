@@ -1,0 +1,64 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.086309518
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 21.964344,
+    "r_loops": 1,
+    "r_total_time_ms": 7.360165692,
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "c",
+          "access_type": "ALL",
+          "possible_keys": [
+            "PRIMARY"
+          ],
+          "loops": 1,
+          "r_loops": 1,
+          "rows": 2000,
+          "r_rows": 2000,
+          "cost": 0.3462576,
+          "r_table_time_ms": 0.236542588,
+          "r_other_time_ms": 0.09338468,
+          "r_engine_stats": {
+            "pages_accessed": 12
+          },
+          "filtered": 100,
+          "r_filtered": 0.05,
+          "attached_condition": "c.email = 'kh1@example.com'"
+        }
+      },
+      {
+        "table": {
+          "table_name": "o",
+          "access_type": "ref",
+          "possible_keys": [
+            "idx_customer"
+          ],
+          "key": "idx_customer",
+          "key_length": "4",
+          "used_key_parts": [
+            "customer_id"
+          ],
+          "ref": [
+            "explain_demo.c.id"
+          ],
+          "loops": 2000,
+          "r_loops": 1,
+          "rows": 10,
+          "r_rows": 10000,
+          "cost": 21.6180864,
+          "r_table_time_ms": 6.628612138,
+          "r_other_time_ms": 0.396194728,
+          "r_engine_stats": {
+            "pages_accessed": 20013
+          },
+          "filtered": 100,
+          "r_filtered": 100
+        }
+      }
+    ]
+  }
+}

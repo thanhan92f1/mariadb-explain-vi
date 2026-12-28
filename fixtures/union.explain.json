@@ -1,0 +1,65 @@
+{
+  "query_block": {
+    "union_result": {
+      "table_name": "<union1,2>",
+      "access_type": "ALL",
+      "query_specifications": [
+        {
+          "query_block": {
+            "select_id": 1,
+            "cost": 0.00501867,
+            "nested_loop": [
+              {
+                "table": {
+                  "table_name": "customers",
+                  "access_type": "range",
+                  "possible_keys": [
+                    "PRIMARY"
+                  ],
+                  "key": "PRIMARY",
+                  "key_length": "4",
+                  "used_key_parts": [
+                    "id"
+                  ],
+                  "loops": 1,
+                  "rows": 9,
+                  "cost": 0.00501867,
+                  "filtered": 100,
+                  "attached_condition": "customers.`id` < 10"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "query_block": {
+            "select_id": 2,
+            "operation": "UNION",
+            "cost": 0.00416387,
+            "nested_loop": [
+              {
+                "table": {
+                  "table_name": "orders",
+                  "access_type": "range",
+                  "possible_keys": [
+                    "PRIMARY"
+                  ],
+                  "key": "PRIMARY",
+                  "key_length": "8",
+                  "used_key_parts": [
+                    "id"
+                  ],
+                  "loops": 1,
+                  "rows": 9,
+                  "cost": 0.00416387,
+                  "filtered": 100,
+                  "attached_condition": "orders.`id` < 10"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

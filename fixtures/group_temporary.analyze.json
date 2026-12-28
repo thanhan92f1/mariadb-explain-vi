@@ -1,0 +1,42 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.068258553
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 0.3462576,
+    "r_loops": 1,
+    "r_total_time_ms": 0.644303194,
+    "filesort": {
+      "sort_key": "count(0) desc",
+      "r_loops": 1,
+      "r_total_time_ms": 0.011073329,
+      "r_used_priority_queue": false,
+      "r_output_rows": 2,
+      "r_buffer_size": "360",
+      "r_sort_mode": "sort_key,rowid",
+      "temporary_table": {
+        "nested_loop": [
+          {
+            "table": {
+              "table_name": "customers",
+              "access_type": "ALL",
+              "loops": 1,
+              "r_loops": 1,
+              "rows": 2000,
+              "r_rows": 2000,
+              "cost": 0.3462576,
+              "r_table_time_ms": 0.246346437,
+              "r_other_time_ms": 0.374253367,
+              "r_engine_stats": {
+                "pages_accessed": 12
+              },
+              "filtered": 100,
+              "r_filtered": 100
+            }
+          }
+        ]
+      }
+    }
+  }
+}

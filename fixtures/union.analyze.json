@@ -1,0 +1,90 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.10933965
+  },
+  "query_block": {
+    "union_result": {
+      "table_name": "<union1,2>",
+      "access_type": "ALL",
+      "r_loops": 1,
+      "r_rows": 9,
+      "query_specifications": [
+        {
+          "query_block": {
+            "select_id": 1,
+            "cost": 0.00501867,
+            "r_loops": 1,
+            "r_total_time_ms": 0.032206616,
+            "nested_loop": [
+              {
+                "table": {
+                  "table_name": "customers",
+                  "access_type": "range",
+                  "possible_keys": [
+                    "PRIMARY"
+                  ],
+                  "key": "PRIMARY",
+                  "key_length": "4",
+                  "used_key_parts": [
+                    "id"
+                  ],
+                  "loops": 1,
+                  "r_loops": 1,
+                  "rows": 9,
+                  "r_rows": 9,
+                  "cost": 0.00501867,
+                  "r_table_time_ms": 0.00887489,
+                  "r_other_time_ms": 0.017830097,
+                  "r_engine_stats": {
+                    "pages_accessed": 4
+                  },
+                  "filtered": 100,
+                  "r_filtered": 100,
+                  "attached_condition": "customers.`id` < 10"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "query_block": {
+            "select_id": 2,
+            "operation": "UNION",
+            "cost": 0.00416387,
+            "r_loops": 1,
+            "r_total_time_ms": 0.006686286,
+            "nested_loop": [
+              {
+                "table": {
+                  "table_name": "orders",
+                  "access_type": "range",
+                  "possible_keys": [
+                    "PRIMARY"
+                  ],
+                  "key": "PRIMARY",
+                  "key_length": "8",
+                  "used_key_parts": [
+                    "id"
+                  ],
+                  "loops": 1,
+                  "r_loops": 1,
+                  "rows": 9,
+                  "r_rows": 9,
+                  "cost": 0.00416387,
+                  "r_table_time_ms": 0.00265042,
+                  "r_other_time_ms": 0.002951604,
+                  "r_engine_stats": {
+                    "pages_accessed": 4
+                  },
+                  "filtered": 100,
+                  "r_filtered": 100,
+                  "attached_condition": "orders.`id` < 10"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost": 230.4135702,
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "c",
+          "access_type": "ALL",
+          "possible_keys": [
+            "idx_province"
+          ],
+          "loops": 1,
+          "rows": 2000,
+          "cost": 0.3462576,
+          "filtered": 20,
+          "attached_condition": "c.province = 'Huế'"
+        }
+      },
+      {
+        "block-nl-join": {
+          "table": {
+            "table_name": "i",
+            "access_type": "ALL",
+            "loops": 400,
+            "rows": 6165,
+            "cost": 230.0673126,
+            "filtered": 100
+          },
+          "buffer_type": "flat",
+          "buffer_size": "224KiB",
+          "join_type": "BNL",
+          "attached_condition": "i.sku = c.email"
+        }
+      }
+    ]
+  }
+}

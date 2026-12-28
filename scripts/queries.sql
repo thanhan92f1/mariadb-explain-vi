@@ -19,7 +19,8 @@ SELECT c.id, i.qty FROM customers c JOIN order_items i ON i.sku = c.email WHERE 
 SELECT c.full_name, o.total FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.created_at >= '2026-03-01';
 
 -- name: skewed_ref
-SELECT o.id, o.total FROM customers c JOIN orders o ON o.customer_id = c.id WHERE c.email = 'kh1@example.com';
+-- STRAIGHT_JOIN keeps customers first so orders is read by ref on the skewed key.
+SELECT STRAIGHT_JOIN o.id, o.total FROM customers c JOIN orders o ON o.customer_id = c.id WHERE c.email = 'kh1@example.com';
 
 -- name: semi_join
 SELECT * FROM customers WHERE id IN (SELECT customer_id FROM orders WHERE total > 990);

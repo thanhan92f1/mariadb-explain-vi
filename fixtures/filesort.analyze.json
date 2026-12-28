@@ -1,0 +1,44 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.059032077
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 3.3685636,
+    "r_loops": 1,
+    "r_total_time_ms": 3.769148096,
+    "nested_loop": [
+      {
+        "read_sorted_file": {
+          "r_rows": 10,
+          "filesort": {
+            "sort_key": "orders.total desc",
+            "r_loops": 1,
+            "r_total_time_ms": 3.742974996,
+            "r_limit": 10,
+            "r_used_priority_queue": true,
+            "r_output_rows": 11,
+            "r_sort_mode": "sort_key,rowid",
+            "table": {
+              "table_name": "orders",
+              "access_type": "ALL",
+              "loops": 1,
+              "r_loops": 1,
+              "rows": 20096,
+              "r_rows": 20000,
+              "cost": 3.3685636,
+              "r_table_time_ms": 2.548935486,
+              "r_other_time_ms": 1.193617852,
+              "r_engine_stats": {
+                "pages_accessed": 85
+              },
+              "filtered": 100,
+              "r_filtered": 25,
+              "attached_condition": "orders.`status` = 'paid'"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

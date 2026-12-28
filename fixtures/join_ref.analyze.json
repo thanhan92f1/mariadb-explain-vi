@@ -1,0 +1,64 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.083247275
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 21.35306024,
+    "r_loops": 1,
+    "r_total_time_ms": 9.137412287,
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "o",
+          "access_type": "ALL",
+          "possible_keys": [
+            "idx_customer"
+          ],
+          "loops": 1,
+          "r_loops": 1,
+          "rows": 20096,
+          "r_rows": 20000,
+          "cost": 3.3685636,
+          "r_table_time_ms": 2.20711616,
+          "r_other_time_ms": 1.175989774,
+          "r_engine_stats": {
+            "pages_accessed": 65
+          },
+          "filtered": 100,
+          "r_filtered": 39.315,
+          "attached_condition": "o.created_at >= '2026-03-01'"
+        }
+      },
+      {
+        "table": {
+          "table_name": "c",
+          "access_type": "eq_ref",
+          "possible_keys": [
+            "PRIMARY"
+          ],
+          "key": "PRIMARY",
+          "key_length": "4",
+          "used_key_parts": [
+            "id"
+          ],
+          "ref": [
+            "explain_demo.o.customer_id"
+          ],
+          "loops": 20096,
+          "r_loops": 7863,
+          "rows": 1,
+          "r_rows": 1,
+          "cost": 17.98449664,
+          "r_table_time_ms": 5.241938579,
+          "r_other_time_ms": 0.506695678,
+          "r_engine_stats": {
+            "pages_accessed": 15804
+          },
+          "filtered": 100,
+          "r_filtered": 100
+        }
+      }
+    ]
+  }
+}

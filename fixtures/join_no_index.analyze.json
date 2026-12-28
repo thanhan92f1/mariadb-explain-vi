@@ -1,0 +1,64 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.11491176
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 230.4135702,
+    "r_loops": 1,
+    "r_total_time_ms": 169.9745317,
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "c",
+          "access_type": "ALL",
+          "possible_keys": [
+            "idx_province"
+          ],
+          "loops": 1,
+          "r_loops": 1,
+          "rows": 2000,
+          "r_rows": 2000,
+          "cost": 0.3462576,
+          "r_table_time_ms": 0.274840908,
+          "r_other_time_ms": 0.107964038,
+          "r_engine_stats": {
+            "pages_accessed": 15
+          },
+          "filtered": 20,
+          "r_filtered": 20,
+          "attached_condition": "c.province = 'Huế'"
+        }
+      },
+      {
+        "block-nl-join": {
+          "table": {
+            "table_name": "i",
+            "access_type": "ALL",
+            "loops": 400,
+            "r_loops": 1,
+            "rows": 6165,
+            "r_rows": 6000,
+            "cost": 230.0673126,
+            "r_table_time_ms": 0.987042873,
+            "r_other_time_ms": 0.143781174,
+            "r_engine_stats": {
+              "pages_accessed": 24
+            },
+            "filtered": 100,
+            "r_filtered": 100
+          },
+          "buffer_type": "flat",
+          "buffer_size": "224KiB",
+          "join_type": "BNL",
+          "attached_condition": "i.sku = c.email",
+          "r_loops": 400,
+          "r_filtered": 0.033333333,
+          "r_unpack_time_ms": 71.84250924,
+          "r_other_time_ms": 96.61360485,
+          "r_effective_rows": 6000
+        }
+      }
+    ]
+  }
+}

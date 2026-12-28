@@ -13,7 +13,10 @@ const run = (sql) =>
   execFileSync("sh", ["-c", `${cmd} -N -B -r explain_demo`], { input: sql, encoding: "utf8" });
 
 const source = readFileSync(new URL("./queries.sql", import.meta.url), "utf8");
-const queries = [...source.matchAll(/^-- name: (\w+)\n([\s\S]*?;)\s*$/gm)].map((m) => ({ name: m[1], sql: m[2].trim() }));
+const queries = [...source.matchAll(/^-- name: (\w+)\n([\s\S]*?;)\s*$/gm)].map((m) => ({
+  name: m[1],
+  sql: m[2].replace(/^--.*\n/gm, "").trim(),
+}));
 if (queries.length === 0) throw new Error("no queries found");
 
 mkdirSync(outDir, { recursive: true });
